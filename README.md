@@ -1,159 +1,75 @@
-# Série de Projetos de Backend com Machine Learning
+# Machine Learning em APIs: 15 projetos
 
-Este repositório contém uma série de 15 projetos progressivos que demonstram a evolução de uma aplicação backend com foco em Machine Learning. Cada projeto adiciona novas funcionalidades e conceitos, permitindo um aprendizado gradual e estruturado de técnicas avançadas de integração de ML com sistemas backend.
+Quinze aplicações que mostram como colocar um modelo de machine learning atrás de uma API, de uma única rota até um sistema multiusuário com React, PostgreSQL e JWT.
 
-## Progressão dos Projetos
+Cada pasta é independente e tem seu próprio README, com instalação, rotas e exemplos.
 
-### App 1: API Básica de Previsão de Preços
-- API simples usando Flask
-- Modelo básico de Regressão Linear
-- Endpoints para treinar e fazer previsões
-- Primeiro contato com integração de ML em API web
+## Por onde começar
 
-### App 2: Refatoração e Melhorias Básicas
-- Migração para FastAPI para melhor desempenho e documentação
-- Estruturação do código em módulos
-- Validação de dados de entrada com Pydantic
-- Serialização/desserialização de JSON
-- Documentação automática com Swagger/OpenAPI
+| Se você quer ver | Projeto |
+| --- | --- |
+| Um sistema completo, com login e perfis de acesso | [App 15: previsões multiusuário](app15/) |
+| Classificação de texto | [App 12: feedbacks positivos e negativos](app12/) |
+| Métricas e gráficos do modelo na tela | [App 13: diagnóstico preditivo](app13/) |
+| Tarefas em segundo plano e monitoramento | [App 10: Celery, Redis, Prometheus e Sentry](app10/) |
+| O caminho mais simples de um modelo até uma API | [App 1: regressão linear com Flask](app01/) |
 
-### App 3: Persistência e Gestão de Modelos
-- Salvamento e carregamento de modelos treinados
-- Versionamento de modelos
-- Gestão de diferentes algoritmos de ML
-- Métricas de avaliação de modelos
-- Visualização básica de dados
+## Todos os projetos
 
-### App 4: Persistência de Dados
-- Integração com SQLite via SQLAlchemy
-- Armazenamento de histórico de previsões
-- Modelos ORM para dados e metadados
-- Consultas e filtragem de dados históricos
-- Rastreamento de uso do modelo
+### APIs, do básico à arquitetura distribuída
 
-### App 5: Logging, Tratamento de Erros e Testes
-- Sistema robusto de logging
-- Tratamento avançado de erros
-- Testes unitários para API e modelos
-- Monitoramento básico da aplicação
-- Rastreamento de requisições
+Todas preveem o preço de imóveis. O que muda é a engenharia em volta do modelo.
 
-### App 6: API Completa com Autenticação
-- Sistema de autenticação e autorização
-- Diferentes níveis de acesso
-- Proteção de endpoints
-- Gestão de usuários e permissões
-- Configuração avançada da aplicação
+| App | O que acrescenta | Tecnologias |
+| --- | --- | --- |
+| [01](app01/) | Primeira API, com rotas para treinar e prever | Flask, scikit-learn |
+| [02](app02/) | Modelo salvo em disco e recarregado ao iniciar | Flask, joblib |
+| [03](app03/) | API REST com validação e documentação automática | FastAPI, Pydantic |
+| [04](app04/) | Pré-processamento e tratamento de dados faltantes | Pipelines do scikit-learn |
+| [05](app05/) | Logs, tratamento de erros e testes | unittest |
+| [06](app06/) | Painel de métricas e histórico de previsões | Streamlit |
+| [07](app07/) | Histórico em banco e validação cruzada | SQLite, SQLAlchemy |
+| [08](app08/) | Código separado em módulos | FastAPI, SQLAlchemy |
+| [09](app09/) | Treino e previsão em segundo plano | Celery, Redis |
+| [10](app10/) | Contêineres, monitoramento e modelos de pipeline de CI/CD | Docker, Prometheus, Sentry |
 
-### App 7: Performance e Escalabilidade
-- Otimização de desempenho
-- Implementação de cache
-- Processamento em background
-- Paginação e filtragem avançada
-- Limitação de taxa de requisições
+### Aplicações completas, com interface
 
-### App 8: Features Avançadas de ML
-- Múltiplos algoritmos de ML
-- Hiperparâmetros configuráveis
-- Validação cruzada
-- Feature engineering
-- Geração de visualizações mais complexas
+Todas usam FastAPI, React, PostgreSQL e Docker Compose.
 
-### App 9: Processamento Assíncrono
-- Tarefas assíncronas com Celery e Redis
-- Filas de processamento para tarefas de ML
-- Status e rastreamento de tarefas
-- Escalabilidade horizontal
-- APIs assíncronas
+| App | O que faz | Modelo |
+| --- | --- | --- |
+| [11](app11/) | Prevê o preço de casas | Regressão linear |
+| [12](app12/) | Classifica feedbacks em positivos e negativos | TF-IDF e regressão logística |
+| [13](app13/) | Estima o nível de risco de saúde de um paciente | Regressão logística e random forest |
+| [14](app14/) | Estima o tempo de um atendimento | Regressão linear e random forest |
+| [15](app15/) | Faz previsões por usuário, com login, perfis e histórico | Random forest |
 
-### App 10: Containerização e CI/CD
-- Dockerização completa
-- Orquestração com Docker Compose
-- Pipeline CI/CD com GitHub Actions e Jenkins
-- Monitoramento com Prometheus e Sentry
-- Configurações para diferentes ambientes
-- Deploy automatizado
+> O App 13 é um exercício de programação. Não use o resultado para decisões de saúde.
 
-### App 11: Previsão de Preço de Casas (Fullstack)
-- Sistema fullstack completo (FastAPI + React)
-- Modelo de regressão linear para previsão de preços de casas
-- Integração de frontend React com backend FastAPI
-- Interface de usuário interativa para entrada de dados
-- Persistência em PostgreSQL
-- Orquestração com Docker Compose
+## Como rodar
 
-### App 12: Classificação de Feedbacks (NLP)
-- Sistema de classificação de feedbacks em positivos/negativos
-- Processamento de Linguagem Natural (NLP)
-- Upload de textos e arquivos para processamento
-- Visualização de confiança da classificação
-- Interface moderna com React e Bootstrap
-- Histórico de classificações realizadas
+**Apps 1 a 9:** use Python e um ambiente virtual por projeto. Exemplo com o App 3:
 
-### App 13: Sistema de Diagnóstico Preditivo
-- Diagnóstico preditivo de saúde baseado em parâmetros do paciente
-- Classificação em diferentes níveis de risco
-- Dashboard com métricas e estatísticas do modelo
-- Visualizações avançadas (matriz de confusão, importância de features)
-- Treinamento e configuração de modelos pela interface
-- Arquitetura completa de microserviços
+```bash
+cd app03
+python -m venv .venv
+source .venv/bin/activate    # no Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+```
 
-### App 14: Estimador de Tempo de Atendimento
-- Previsão de tempo de atendimento baseado em tipo e complexidade
-- Gerenciamento de tipos de solicitação
-- Histórico de estimativas com tempos reais
-- Visualizações avançadas por tipo de solicitação e complexidade
-- Treinamento com dados históricos ou upload de CSV
-- Interface intuitiva para operadores de atendimento
+O App 9 também precisa do Redis em execução.
 
-### App 15: Sistema Multi-usuário de Previsões com JWT
-- Autenticação completa com JWT
-- Registro, login e perfis de usuários
-- Modelos de classificação e regressão acessíveis por usuário
-- Histórico de previsões por usuário
-- Dashboard personalizado com estatísticas
-- Interface React com React Bootstrap
-- Proteção de rotas por tipo de usuário
-- Logs de atividades de usuários
+**Apps 10 a 15:** use Docker Compose. Exemplo com o App 11:
 
-## Tecnologias Utilizadas na Progressão
+```bash
+cd app11
+docker compose up --build
+```
 
-| Tecnologia | Aplicações |
-|------------|------------|
-| **Frameworks Web** | Flask (App1), FastAPI (App2-15) |
-| **Machine Learning** | scikit-learn, pandas, numpy, NLTK |
-| **Banco de Dados** | SQLite (App4-8), PostgreSQL (App9-15) |
-| **Processamento Assíncrono** | Celery, Redis (App9-10) |
-| **Frontend/UI** | React, Bootstrap, Chart.js, Axios (App11-15) |
-| **Deploy/DevOps** | Docker, Docker Compose, Nginx |
-| **Monitoramento** | Prometheus, Sentry, Logging customizado |
-| **Autenticação** | JWT, OAuth, Passlib/Bcrypt |
-
-## Como Utilizar os Projetos
-
-Cada pasta (`app1`, `app2`, etc.) contém um projeto completo e independente, com seu próprio README que explica:
-- Funcionalidades específicas
-- Instruções de instalação
-- Como executar o projeto
-- Endpoints disponíveis
-- Conceitos de ML e backend ensinados
-
-Recomendamos seguir a progressão numérica para um aprendizado gradual, mas cada projeto pode ser usado individualmente.
-
-## Requisitos Globais
-
-- Python 3.7+
-- Docker e Docker Compose (para projetos mais avançados)
-- Node.js e npm (para projetos com frontend)
-- Conhecimentos básicos de:
-  - Programação Python
-  - Conceitos de APIs REST
-  - Fundamentos de Machine Learning
-
-## Contribuições
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues para reportar bugs ou sugerir melhorias. Pull requests são apreciados.
+Os Apps 10 e 15 pedem um arquivo `.env`. Copie o `.env.example` da pasta e preencha os valores.
 
 ## Licença
 
-Este projeto está licenciado sob a [Licença MIT](LICENSE).
+Distribuído sob a [licença MIT](LICENSE).

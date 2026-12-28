@@ -91,11 +91,14 @@ async def startup_event():
     admin = db.query(User).filter(User.username == "admin").first()
     if not admin:
         # Criar usuário admin
+        admin_password = os.getenv("ADMIN_PASSWORD")
+        if not admin_password:
+            raise RuntimeError("Defina a variável de ambiente ADMIN_PASSWORD (veja .env.example)")
         admin = User(
             email="admin@example.com",
             username="admin",
             full_name="Administrador",
-            hashed_password=get_password_hash("admin123"),
+            hashed_password=get_password_hash(admin_password),
             is_active=True,
             is_admin=True
         )

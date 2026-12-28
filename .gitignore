@@ -1,0 +1,27 @@
+# Segredos
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.coverage
+
+# Gerados pelas aplicações
+*.db
+*.sqlite3
+*.log
+*.pkl
+*.joblib
+
+# Node
+node_modules/
+build/
+
+# Editores
+.idea/
+.vscode/
