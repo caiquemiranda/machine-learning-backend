@@ -89,19 +89,24 @@ git clone [url-do-repositorio]
 cd app15
 ```
 
-2. Inicie os serviços com Docker Compose
+2. Copie `.env.example` para `.env` e preencha `SECRET_KEY` e `ADMIN_PASSWORD`. Para gerar a chave:
+```
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+3. Inicie os serviços com Docker Compose
 ```
 docker-compose up --build
 ```
 
-3. Acesse a aplicação
+4. Acesse a aplicação
    - Frontend: http://localhost:3000
    - Backend API: http://localhost:8000
    - Swagger UI: http://localhost:8000/docs
 
-4. Credenciais padrão de admin
+5. Entre como administrador
    - Usuário: admin
-   - Senha: admin123
+   - Senha: o valor de `ADMIN_PASSWORD`
 
 ## Fluxo de Uso
 
