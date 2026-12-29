@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, Field, validator, root_validator
 import numpy as np
+import pandas as pd
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
@@ -321,19 +322,13 @@ def preparar_dados_previsao(dados: PrevisaoInput, request: Request):
     
     # Converte o input para um formato adequado para o modelo
     feature_dict = dados.dict()
-    X = np.array([[
-        feature_dict['area'],
-        feature_dict.get('quartos', np.nan),
-        feature_dict.get('banheiros', np.nan),
-        feature_dict.get('idade_imovel', np.nan)
-    ]])
-    
     feature_names = ['area', 'quartos', 'banheiros', 'idade_imovel']
+    X = pd.DataFrame([feature_dict], columns=feature_names).astype(float)
     
     return X, feature_names, feature_dict, request.state.request_id
 
 # Rota para treinar o modelo com dados personalizados
-@app.post("/treinar", response_model=Dict[str, Union[str, int, float]])
+@app.post("/treinar", response_model=Dict[str, Union[str, int, float, List[str]]])
 def treinar(dados: TreinamentoInput, request: Request):
     global numero_amostras_treino
     request_id = request.state.request_id
@@ -342,24 +337,11 @@ def treinar(dados: TreinamentoInput, request: Request):
     
     try:
         # Extrai features dos dados de treinamento
-        feature_list = []
-        for item in dados.features:
-            feature_list.append([
-                item['area'],
-                item.get('quartos', np.nan),
-                item.get('banheiros', np.nan),
-                item.get('idade_imovel', np.nan)
-            ])
-        
-        # Prepara os dados de treinamento
-        X = np.array(feature_list)
+        feature_names = ['area', 'quartos', 'banheiros', 'idade_imovel']
+        X = pd.DataFrame(dados.features, columns=feature_names).astype(float)
         y = np.array(dados.precos)
         
         logger.debug(f"Request {request_id}: Dados de treinamento preparados: X shape {X.shape}, y shape {y.shape}")
-        
-        # Prepara feature names para o pipeline
-        feature_names = ['area', 'quartos', 'banheiros', 'idade_imovel']
-        modelo.steps[0][1].transformers[0][2] = feature_names
         
         # Treina o modelo
         logger.info(f"Request {request_id}: Iniciando fit do modelo")
@@ -398,7 +380,7 @@ def treinar(dados: TreinamentoInput, request: Request):
 
 # Rota para fazer previsões
 @app.post("/prever", response_model=PrevisaoOutput)
-def prever(dados_processados: Tuple[np.ndarray, List[str], Dict, str] = Depends(preparar_dados_previsao)):
+def prever(dados_processados: Tuple[pd.DataFrame, List[str], Dict, str] = Depends(preparar_dados_previsao)):
     X, feature_names, feature_dict, request_id = dados_processados
     
     logger.info(f"Request {request_id}: Realizando previsão para imóvel de {feature_dict['area']}m²")
