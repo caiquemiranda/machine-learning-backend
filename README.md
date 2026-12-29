@@ -1,8 +1,14 @@
 # Machine Learning em APIs: 15 projetos
 
+[![Testes](https://github.com/caiquemiranda/machine-learning-backend/actions/workflows/testes.yml/badge.svg)](https://github.com/caiquemiranda/machine-learning-backend/actions/workflows/testes.yml)
+
 Quinze aplicações que mostram como colocar um modelo de machine learning atrás de uma API, de uma única rota até um sistema multiusuário com React, PostgreSQL e JWT.
 
 Cada pasta é independente e tem seu próprio README, com instalação, rotas e exemplos.
+
+![Painel do App 15, com o total de previsões, os registros de atividade e as previsões recentes](app15/docs/dashboard.png)
+
+*Painel do App 15 com dados fictícios.*
 
 ## Por onde começar
 
@@ -69,6 +75,18 @@ docker compose up --build
 ```
 
 Os Apps 10 e 15 pedem um arquivo `.env`. Copie o `.env.example` da pasta e preencha os valores.
+
+## Testes
+
+Os Apps 5 e 11 a 15 têm testes de API, que rodam no GitHub a cada PR. Eles usam SQLite, então não precisam do Docker nem do PostgreSQL. Exemplo com o App 15, em um ambiente virtual com Python 3.10:
+
+```bash
+cd app15/backend
+pip install -r requirements.txt pytest==7.4.4 httpx==0.24.1
+python -m pytest test_api.py
+```
+
+O App 12 baixa dados do NLTK na primeira execução.
 
 ## Licença
 
