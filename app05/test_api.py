@@ -134,7 +134,7 @@ class TestImoveisAPI(unittest.TestCase):
             "/treinar", 
             json={"features": [], "precos": []}
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 422)
         
         # Testa com número diferente de features e preços
         response = client.post(
@@ -144,7 +144,7 @@ class TestImoveisAPI(unittest.TestCase):
                 "precos": [500000]
             }
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 422)
         
         # Testa com preço negativo
         response = client.post(
@@ -154,7 +154,7 @@ class TestImoveisAPI(unittest.TestCase):
                 "precos": [-500000]
             }
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 422)
         
         # Testa com feature desconhecida
         response = client.post(
@@ -164,7 +164,7 @@ class TestImoveisAPI(unittest.TestCase):
                 "precos": [500000]
             }
         )
-        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.status_code, 422)
 
 if __name__ == "__main__":
     unittest.main() 
