@@ -1,6 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from typing import List
 import uvicorn
@@ -36,12 +36,12 @@ async def startup_event():
 
 # Definir o schema da requisição
 class HousePredictRequest(BaseModel):
-    area: float
-    bedrooms: int
-    bathrooms: int
-    stories: int
-    parking: int
-    age: float
+    area: float = Field(..., gt=0)
+    bedrooms: int = Field(..., ge=0)
+    bathrooms: int = Field(..., ge=0)
+    stories: int = Field(..., ge=1)
+    parking: int = Field(..., ge=0)
+    age: float = Field(..., ge=0)
 
 # Definir o schema da resposta
 class HousePredictResponse(BaseModel):
