@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException, status, BackgroundTasks, Fi
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Literal, Optional
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
@@ -43,7 +43,7 @@ app.add_middleware(
 
 # Classes Pydantic para validação de dados
 class PredictionRequest(BaseModel):
-    prediction_type: str = Field(..., description="Tipo de previsão ('classifier' ou 'regressor')")
+    prediction_type: Literal["classifier", "regressor"] = Field(..., description="Tipo de previsão ('classifier' ou 'regressor')")
     input_data: Dict[str, Any] = Field(..., description="Dados de entrada para a previsão")
 
 class PredictionResponse(BaseModel):
@@ -55,11 +55,11 @@ class PredictionResponse(BaseModel):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class TrainRequest(BaseModel):
-    model_type: str = Field(..., description="Tipo de modelo ('classifier' ou 'regressor')")
-    model_name: str = Field(..., description="Nome do modelo")
+    model_type: Literal["classifier", "regressor"] = Field(..., description="Tipo de modelo ('classifier' ou 'regressor')")
+    model_name: str = Field(..., pattern=r"^[A-Za-z0-9-]{1,50}$", description="Nome do modelo: letras, números e hífen")
     training_data: Dict[str, List] = Field(..., description="Dados de treinamento (features e target)")
 
 class UserUpdate(BaseModel):
@@ -77,7 +77,7 @@ class LogResponse(BaseModel):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Evento de inicialização
 @app.on_event("startup")
@@ -254,6 +254,15 @@ async def create_prediction(
             model.train(X_train, y_train)
             model.save()
         
+        # Usar só as features do treino, na mesma ordem
+        missing = [name for name in model.feature_names if name not in input_df.columns]
+        if missing:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Faltam dados de entrada: {', '.join(missing)}"
+            )
+        input_df = input_df[model.feature_names]
+        
         # Fazer previsão
         prediction_result = model.predict(input_df)
         
@@ -310,6 +319,8 @@ async def create_prediction(
         
         return db_prediction
     
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Erro ao fazer previsão: {str(e)}")
         raise HTTPException(
@@ -403,6 +414,8 @@ async def train_model(
             "model_path": model_path
         }
     
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Erro ao treinar modelo: {str(e)}")
         raise HTTPException(

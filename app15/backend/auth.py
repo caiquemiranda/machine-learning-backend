@@ -47,7 +47,7 @@ class UserInDB(UserBase):
     updated_at: datetime
     
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class UserResponse(UserBase):
     id: int
@@ -57,7 +57,7 @@ class UserResponse(UserBase):
     updated_at: datetime
     
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Funções de utilidade para autenticação
 
@@ -133,7 +133,7 @@ async def get_current_admin_user(current_user: User = Depends(get_current_user))
         )
     return current_user
 
-def log_action(db: Session, user_id: Optional[int], action: str, details: Optional[str] = None, ip_address: Optional[str] = None) -> Log:
+def log_action(db: Session, user_id: Optional[int], action: str, details: Optional[Dict[str, Any]] = None, ip_address: Optional[str] = None) -> Log:
     """Registra uma ação no log."""
     log = Log(
         user_id=user_id,
