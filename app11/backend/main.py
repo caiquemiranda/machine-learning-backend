@@ -59,7 +59,7 @@ class HousePredictDB(BaseModel):
     predicted_price: float
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Endpoint para previsão
 @app.post("/predict", response_model=HousePredictResponse)
