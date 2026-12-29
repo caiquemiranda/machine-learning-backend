@@ -25,12 +25,12 @@ def preprocess_text(text):
     """Função para pré-processar texto."""
     # Converter para minúsculas
     text = text.lower()
-    # Remover caracteres especiais
-    text = re.sub(r'[^a-zA-Z0-9\s]', '', text)
+    # Remover pontuação, mantendo as letras acentuadas
+    text = re.sub(r'[^\w\s]', '', text)
     # Tokenização
     tokens = word_tokenize(text)
-    # Remover stopwords
-    stop_words = set(stopwords.words('portuguese'))
+    # Remover stopwords, exceto as negações, que invertem o sentido da frase
+    stop_words = set(stopwords.words('portuguese')) - {'não', 'nem'}
     tokens = [word for word in tokens if word not in stop_words]
     # Juntar tokens novamente em uma string
     return ' '.join(tokens)
@@ -126,7 +126,7 @@ def train_and_save_model():
     # Criar pipeline com vetorização TF-IDF e classificação com Regressão Logística
     print("Treinando modelo de classificação...")
     pipeline = Pipeline([
-        ('tfidf', TfidfVectorizer(max_features=5000)),
+        ('tfidf', TfidfVectorizer(max_features=5000, ngram_range=(1, 2))),
         ('classifier', LogisticRegression(random_state=42))
     ])
     
