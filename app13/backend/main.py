@@ -189,7 +189,7 @@ def get_confusion_matrix():
     y_pred = model.predict(X_test)
     
     # Gerar matriz de confusão como imagem base64
-    classes = sorted(set(y_test))
+    classes = sorted(set(y_test) | set(y_pred))
     matrix_image = generate_confusion_matrix(y_test, y_pred, classes)
     
     return {"image": matrix_image, "classes": classes}

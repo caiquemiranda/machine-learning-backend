@@ -249,9 +249,9 @@ def generate_confusion_matrix(y_true, y_pred, classes=None):
     Returns:
         base64_image: String codificada em base64 da imagem
     """
-    cm = confusion_matrix(y_true, y_pred)
     if classes is None:
-        classes = sorted(set(y_true))
+        classes = sorted(set(y_true) | set(y_pred))
+    cm = confusion_matrix(y_true, y_pred, labels=classes)
     
     plt.figure(figsize=(10, 8))
     sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', 
