@@ -55,7 +55,7 @@ class PredictionResponse(BaseModel):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class TrainRequest(BaseModel):
     model_type: Literal["classifier", "regressor"] = Field(..., description="Tipo de modelo ('classifier' ou 'regressor')")
@@ -77,7 +77,7 @@ class LogResponse(BaseModel):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Evento de inicialização
 @app.on_event("startup")
