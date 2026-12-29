@@ -53,7 +53,7 @@ class TipoSolicitacaoResponse(TipoSolicitacaoCreate):
     id: int
     
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class EstimativaCreate(BaseModel):
     tipo_solicitacao_id: int
@@ -73,7 +73,7 @@ class EstimativaResponse(EstimativaCreate):
     data_criacao: datetime
     
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class EstimativaPredicaoRequest(BaseModel):
     tipo_solicitacao_id: int
