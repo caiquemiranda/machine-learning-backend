@@ -111,7 +111,8 @@ class EstimadorTempoAtendimento:
             value: idx for idx, value in enumerate(data['tipo_solicitacao'].unique())
         }
         
-        # Preprocessar dados
+        # Recriar o preprocessador, para aprender tipos que não existiam no treino anterior
+        self.preprocessor = None
         X, y = self._preprocess_data(data)
         
         if y is None:
