@@ -113,6 +113,9 @@ async def root():
 @app.post("/tipos-solicitacao/", response_model=TipoSolicitacaoResponse)
 async def criar_tipo_solicitacao(tipo: TipoSolicitacaoCreate, db: Session = Depends(get_db)):
     """Criar um novo tipo de solicitação."""
+    if db.query(TipoSolicitacao).filter(TipoSolicitacao.nome == tipo.nome).first():
+        raise HTTPException(status_code=400, detail="Tipo de solicitação já existe")
+    
     db_tipo = TipoSolicitacao(nome=tipo.nome, descricao=tipo.descricao)
     db.add(db_tipo)
     db.commit()
