@@ -4,7 +4,7 @@ from fastapi.responses import JSONResponse, FileResponse
 from sqlalchemy.orm import Session
 from typing import Dict, List, Optional, Any
 import pandas as pd
-import os
+import io
 import logging
 from datetime import datetime
 
@@ -255,14 +255,9 @@ async def upload_dados_treinamento(
     if not file.filename.endswith('.csv'):
         raise HTTPException(status_code=400, detail="Apenas arquivos CSV são suportados")
     
-    # Salvar arquivo temporariamente
-    temp_file_path = f"temp_{file.filename}"
-    with open(temp_file_path, "wb") as buffer:
-        buffer.write(await file.read())
-    
     try:
         # Carregar dados
-        df = pd.read_csv(temp_file_path)
+        df = pd.read_csv(io.BytesIO(await file.read()))
         
         # Verificar colunas necessárias
         required_columns = ['tipo_solicitacao', 'complexidade', 'tempo_atendimento']
@@ -292,13 +287,12 @@ async def upload_dados_treinamento(
             "metricas": metricas
         }
     
+    except HTTPException:
+        raise
+    except (ValueError, TypeError) as e:
+        raise HTTPException(status_code=400, detail=f"Dados inválidos no arquivo: {str(e)}")
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erro ao processar arquivo: {str(e)}")
-    
-    finally:
-        # Remover arquivo temporário
-        if os.path.exists(temp_file_path):
-            os.remove(temp_file_path)
 
 @app.get("/modelo-info/", response_model=Dict[str, Any])
 async def obter_info_modelo():
