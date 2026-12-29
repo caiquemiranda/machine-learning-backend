@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Literal, Optional
 import uvicorn
 import json
 import pandas as pd
@@ -11,7 +11,7 @@ import pandas as pd
 from database import get_db, init_db, ModelMetrics, PredictionLog, TrainingData
 from model import (
     load_or_train_model, predict, generate_confusion_matrix, 
-    generate_feature_importance, load_model_config, save_model_config
+    generate_feature_importance, load_model_config
 )
 
 # Criar a aplicação FastAPI
@@ -79,7 +79,7 @@ class MetricsResponse(BaseModel):
     dataset_size: int
 
 class TrainModelRequest(BaseModel):
-    model_type: str = Field(..., description="Tipo de modelo: 'random_forest' ou 'logistic_regression'")
+    model_type: Literal["random_forest", "logistic_regression"] = Field(..., description="Tipo de modelo: 'random_forest' ou 'logistic_regression'")
     parameters: Dict[str, Any] = Field(..., description="Parâmetros do modelo")
 
 # Endpoint para fazer predições
@@ -116,14 +116,13 @@ def train_model(
     db: Session = Depends(get_db)
 ):
     try:
-        # Atualizar configuração do modelo
+        # A configuração só é salva depois que o treino termina
         config = load_model_config()
         config["model_type"] = request.model_type
         config["parameters"] = request.parameters
-        save_model_config(config)
         
         # Treinar novo modelo
-        model, X_test, y_test, metrics = load_or_train_model(force_retrain=True)
+        model, X_test, y_test, metrics = load_or_train_model(force_retrain=True, config=config)
         
         # Salvar métricas no banco de dados
         db_metrics = ModelMetrics(
@@ -144,6 +143,8 @@ def train_model(
         db_metrics.parameters = json.loads(db_metrics.parameters)
         
         return db_metrics
+    except (TypeError, ValueError) as e:
+        raise HTTPException(status_code=400, detail=f"Parâmetros inválidos: {str(e)}")
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Erro ao treinar modelo: {str(e)}")
 
@@ -188,7 +189,7 @@ def get_confusion_matrix():
     y_pred = model.predict(X_test)
     
     # Gerar matriz de confusão como imagem base64
-    classes = sorted(set(y_test))
+    classes = sorted(set(y_test) | set(y_pred))
     matrix_image = generate_confusion_matrix(y_test, y_pred, classes)
     
     return {"image": matrix_image, "classes": classes}
