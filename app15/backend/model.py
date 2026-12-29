@@ -1,4 +1,5 @@
 import os
+import re
 import joblib
 import numpy as np
 import pandas as pd
@@ -371,7 +372,9 @@ def get_model(model_type: str = "classifier", model_name: str = "default") -> ML
     model = MLModel(model_type=model_type, model_name=model_name)
     
     # Verificar se existe um modelo salvo
-    model_files = [f for f in os.listdir(MODEL_DIR) if f.startswith(f"{model_type}_{model_name}") and f.endswith(".joblib")]
+    # O nome termina em _AAAAMMDD_HHMMSS.joblib, então é preciso comparar o começo inteiro
+    pattern = re.compile(rf"{re.escape(model_type)}_{re.escape(model_name)}_\d{{8}}_\d{{6}}\.joblib")
+    model_files = [f for f in os.listdir(MODEL_DIR) if pattern.fullmatch(f)]
     
     if model_files:
         # Carregar o modelo mais recente (ordenado por nome)

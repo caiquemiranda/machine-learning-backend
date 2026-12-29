@@ -2,7 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException, status, BackgroundTasks, Fi
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
-from typing import List, Dict, Any, Optional
+from typing import Any, Dict, List, Literal, Optional
 import pandas as pd
 import numpy as np
 from datetime import datetime, timedelta
@@ -43,7 +43,7 @@ app.add_middleware(
 
 # Classes Pydantic para validação de dados
 class PredictionRequest(BaseModel):
-    prediction_type: str = Field(..., description="Tipo de previsão ('classifier' ou 'regressor')")
+    prediction_type: Literal["classifier", "regressor"] = Field(..., description="Tipo de previsão ('classifier' ou 'regressor')")
     input_data: Dict[str, Any] = Field(..., description="Dados de entrada para a previsão")
 
 class PredictionResponse(BaseModel):
@@ -58,8 +58,8 @@ class PredictionResponse(BaseModel):
         orm_mode = True
 
 class TrainRequest(BaseModel):
-    model_type: str = Field(..., description="Tipo de modelo ('classifier' ou 'regressor')")
-    model_name: str = Field(..., description="Nome do modelo")
+    model_type: Literal["classifier", "regressor"] = Field(..., description="Tipo de modelo ('classifier' ou 'regressor')")
+    model_name: str = Field(..., pattern=r"^[A-Za-z0-9-]{1,50}$", description="Nome do modelo: letras, números e hífen")
     training_data: Dict[str, List] = Field(..., description="Dados de treinamento (features e target)")
 
 class UserUpdate(BaseModel):
