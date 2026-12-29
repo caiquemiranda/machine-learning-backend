@@ -75,7 +75,10 @@ async def upload_feedback_file(
     db: Session = Depends(get_db)
 ):
     content = await file.read()
-    text = content.decode('utf-8')
+    try:
+        text = content.decode('utf-8')
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="Envie um arquivo de texto em UTF-8")
     return _process_feedback(text, db)
 
 def _process_feedback(text: str, db: Session):
