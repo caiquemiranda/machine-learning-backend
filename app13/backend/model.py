@@ -1,3 +1,4 @@
+import copy
 import pandas as pd
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
@@ -105,7 +106,7 @@ def load_model_config():
     if os.path.exists(MODEL_CONFIG_PATH):
         with open(MODEL_CONFIG_PATH, 'r') as f:
             return json.load(f)
-    return DEFAULT_CONFIG
+    return copy.deepcopy(DEFAULT_CONFIG)
 
 def save_model_config(config):
     """Salva a configuração do modelo."""
@@ -135,13 +136,14 @@ def create_model(config=None):
     else:
         raise ValueError(f"Tipo de modelo não suportado: {model_type}")
 
-def load_or_train_model(force_retrain=False, custom_data=None):
+def load_or_train_model(force_retrain=False, custom_data=None, config=None):
     """
     Carrega o modelo existente ou treina um novo se necessário.
     
     Args:
         force_retrain: Se True, treina um novo modelo mesmo se já existir
         custom_data: Dados personalizados para treino, se disponíveis
+        config: Configuração a usar no treino. Sem ela, usa a configuração salva
     
     Returns:
         model: Modelo treinado
@@ -149,7 +151,8 @@ def load_or_train_model(force_retrain=False, custom_data=None):
         y_test: Rótulos de teste
         metrics: Métricas de avaliação
     """
-    config = load_model_config()
+    if config is None:
+        config = load_model_config()
     
     # Verificar se modelo já existe e não é forçado retreino
     if os.path.exists(CURRENT_MODEL_PATH) and not force_retrain:
