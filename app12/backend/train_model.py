@@ -25,8 +25,8 @@ def preprocess_text(text):
     """Função para pré-processar texto."""
     # Converter para minúsculas
     text = text.lower()
-    # Remover caracteres especiais
-    text = re.sub(r'[^a-zA-Z0-9\s]', '', text)
+    # Remover pontuação, mantendo as letras acentuadas
+    text = re.sub(r'[^\w\s]', '', text)
     # Tokenização
     tokens = word_tokenize(text)
     # Remover stopwords
