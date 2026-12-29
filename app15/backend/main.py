@@ -254,6 +254,15 @@ async def create_prediction(
             model.train(X_train, y_train)
             model.save()
         
+        # Usar só as features do treino, na mesma ordem
+        missing = [name for name in model.feature_names if name not in input_df.columns]
+        if missing:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Faltam dados de entrada: {', '.join(missing)}"
+            )
+        input_df = input_df[model.feature_names]
+        
         # Fazer previsão
         prediction_result = model.predict(input_df)
         
@@ -310,6 +319,8 @@ async def create_prediction(
         
         return db_prediction
     
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Erro ao fazer previsão: {str(e)}")
         raise HTTPException(
@@ -403,6 +414,8 @@ async def train_model(
             "model_path": model_path
         }
     
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Erro ao treinar modelo: {str(e)}")
         raise HTTPException(
