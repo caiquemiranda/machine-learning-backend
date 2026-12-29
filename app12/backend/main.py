@@ -53,7 +53,7 @@ class FeedbackDB(BaseModel):
     confidence: float
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 # Endpoint para classificação via JSON
 @app.post("/classify-feedback", response_model=FeedbackResponse)
